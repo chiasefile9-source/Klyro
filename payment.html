@@ -12,6 +12,7 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #09090b; color: #fafafa; }
     .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    input[type="date"], select { color-scheme: dark; }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between">
@@ -35,6 +36,7 @@
           <div>
             <label for="package-select" class="block text-sm font-medium text-zinc-300 mb-1.5">Chọn gói dịch vụ *</label>
             <select id="package-select" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500"></select>
+            <p id="free-blocked" class="hidden mt-2 text-xs text-amber-300 leading-relaxed">Thiết bị này đã dùng gói miễn phí rồi (mỗi thiết bị chỉ được dùng 1 lần). Bạn vẫn có thể chọn các gói trả phí.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -45,13 +47,14 @@
             <div>
               <label for="customer-email" class="block text-sm font-medium text-zinc-300 mb-1.5">Email nhận file *</label>
               <input type="email" id="customer-email" required maxlength="120" autocomplete="email" placeholder="email@gmail.com" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500">
+              <p id="email-hint" class="hidden text-xs text-amber-300 mt-1.5">Gói miễn phí chỉ nhận email Google (@gmail.com), mỗi email dùng 1 lần.</p>
             </div>
           </div>
 
           <div id="otp-wrap" class="hidden rounded-2xl border border-zinc-700/80 bg-zinc-900/60 p-4 space-y-3">
             <div>
               <p class="text-sm font-medium text-zinc-200">Xác minh email (dành cho gói miễn phí)</p>
-              <p class="text-xs text-zinc-500 mt-0.5">Klyro gửi mã 6 chữ số tới email bạn đã nhập ở trên. Nếu chưa thấy, hãy kiểm tra cả hộp thư Spam.</p>
+              <p class="text-xs text-zinc-500 mt-0.5">Klyro gửi mã 6 chữ số tới Gmail bạn đã nhập ở trên. Nếu chưa thấy, hãy kiểm tra cả hộp thư Spam.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="otp-send-btn" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-semibold transition disabled:opacity-60">Gửi mã</button>
@@ -73,8 +76,22 @@
           </div>
 
           <div>
-            <label for="customer-note" class="block text-sm font-medium text-zinc-300 mb-1.5">Ghi chú thêm (tone màu, phong cách, deadline...)</label>
-            <textarea id="customer-note" rows="3" maxlength="1000" placeholder="VD: Làm tone xanh dương tối giản, cần trước 20h tối mai..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="deadline-date" class="block text-sm font-medium text-zinc-300 mb-1.5">Ngày cần nhận file *</label>
+                <input type="date" id="deadline-date" required class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500">
+              </div>
+              <div>
+                <label for="deadline-time" class="block text-sm font-medium text-zinc-300 mb-1.5">Giờ cần nhận file *</label>
+                <select id="deadline-time" required class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500"></select>
+              </div>
+            </div>
+            <p id="deadline-hint" class="text-xs text-zinc-500 mt-1.5 leading-relaxed"></p>
+          </div>
+
+          <div>
+            <label for="customer-note" class="block text-sm font-medium text-zinc-300 mb-1.5">Ghi chú thêm (tone màu, phong cách...)</label>
+            <textarea id="customer-note" rows="3" maxlength="1000" placeholder="VD: Làm tone xanh dương tối giản, ưu tiên nhiều hình ảnh minh họa..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500"></textarea>
           </div>
 
           <div id="giftcode-wrap">
@@ -106,6 +123,7 @@
             <div class="flex justify-between gap-3"><span class="text-zinc-400 shrink-0">Gói dịch vụ:</span><span id="summary-pkg-name" class="font-semibold text-right">-</span></div>
             <div class="flex justify-between"><span class="text-zinc-400">Giá gốc:</span><span id="summary-subtotal">0đ</span></div>
             <div class="flex justify-between text-emerald-400"><span>Giảm giá:</span><span id="summary-discount">-0đ</span></div>
+            <div class="flex justify-between gap-3"><span class="text-zinc-400 shrink-0">Hạn nhận file:</span><span id="summary-deadline" class="font-semibold text-right">Chưa chọn</span></div>
           </div>
           <div class="flex justify-between items-center text-lg font-extrabold">
             <span>Tổng thanh toán:</span>
@@ -134,6 +152,7 @@
   </div>
 
   <script src="klyro-config.js"></script>
+  <script src="klyro-device.js"></script>
   <script>
     const CFG = KLYRO_CONFIG;
     const $ = (id) => document.getElementById(id);
@@ -161,6 +180,88 @@
     });
     const wanted = new URLSearchParams(location.search).get('pkg');
     pkgSelect.value = CFG.packages.some((p) => p.id === wanted) ? wanted : (CFG.packages.find((p) => p.popular) || CFG.packages[0]).id;
+
+    // ---- Thời gian nhận file (giờ Việt Nam, khớp với Code.gs) ----
+    const DL = Object.assign({ minLeadDays: 2, maxLeadDays: 30, hourMin: 8, hourMax: 21, timezone: 'Asia/Ho_Chi_Minh' }, CFG.deadline || {});
+    const vnToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: DL.timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const addDays = (ymd, n) => { const [y, m, d] = ymd.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
+    const viDate = (ymd) => ymd.split('-').reverse().join('/');
+
+    function setupDeadline() {
+      const today = vnToday();
+      const minDate = addDays(today, DL.minLeadDays);
+      const maxDate = addDays(today, DL.maxLeadDays);
+      const dateEl = $('deadline-date');
+      dateEl.min = minDate;
+      dateEl.max = maxDate;
+      $('deadline-hint').textContent = 'Klyro không nhận đơn gấp trong ngày hoặc qua ngày: ngày nhận file sớm nhất là ' + viDate(minDate) +
+        ' (cách ngày đặt ít nhất ' + DL.minLeadDays + ' ngày), khung giờ ' + DL.hourMin + 'h - ' + DL.hourMax + 'h.';
+      const sel = $('deadline-time');
+      sel.replaceChildren();
+      const ph = document.createElement('option');
+      ph.value = ''; ph.textContent = 'Chọn giờ'; sel.appendChild(ph);
+      for (let h = DL.hourMin; h <= DL.hourMax; h++) {
+        [0, 30].forEach((m) => {
+          if (h === DL.hourMax && m > 0) return;
+          const v = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+          const o = document.createElement('option');
+          o.value = v; o.textContent = v; sel.appendChild(o);
+        });
+      }
+    }
+    setupDeadline();
+
+    // Trả về chuỗi lỗi, hoặc '' nếu hợp lệ
+    function deadlineError() {
+      const d = $('deadline-date').value, t = $('deadline-time').value;
+      if (!d) return 'Vui lòng chọn ngày bạn cần nhận file.';
+      if (!t) return 'Vui lòng chọn giờ bạn cần nhận file.';
+      const today = vnToday();
+      const minDate = addDays(today, DL.minLeadDays);
+      if (d < minDate) return 'Klyro không nhận đơn gấp trong ngày hoặc qua ngày. Ngày nhận file sớm nhất bạn có thể chọn là ' + viDate(minDate) + '.';
+      if (d > addDays(today, DL.maxLeadDays)) return 'Ngày nhận file chỉ được chọn trong vòng ' + DL.maxLeadDays + ' ngày tới.';
+      return '';
+    }
+
+    function refreshDeadlineSummary() {
+      const d = $('deadline-date').value, t = $('deadline-time').value;
+      $('summary-deadline').textContent = d && t ? (t + ' ngày ' + viDate(d)) : (d ? viDate(d) : 'Chưa chọn');
+    }
+    $('deadline-date').addEventListener('input', refreshDeadlineSummary);
+    $('deadline-time').addEventListener('change', refreshDeadlineSummary);
+
+    // ---- Thiết bị: mỗi thiết bị chỉ dùng gói miễn phí 1 lần ----
+    let device = { deviceId: '', fp: '' };
+    let freeBlocked = false;
+    const isGoogleEmail = (email) => {
+      const m = String(email).trim().toLowerCase().match(/^[^@\s]+@([^@\s]+)$/);
+      return !!m && (CFG.freeEmailDomains || ['gmail.com', 'googlemail.com']).includes(m[1]);
+    };
+
+    function applyFreeBlock() {
+      const freeOpt = Array.from(pkgSelect.options).find((o) => { const p = CFG.packages.find((x) => x.id === o.value); return p && p.isFree; });
+      if (!freeOpt) return;
+      freeOpt.disabled = freeBlocked;
+      freeOpt.textContent = CFG.packages.find((p) => p.id === freeOpt.value).name + ' — ' + (freeBlocked ? 'thiết bị này đã dùng' : 'Miễn phí');
+      $('free-blocked').classList.toggle('hidden', !freeBlocked);
+      if (freeBlocked && getPkg().isFree) {
+        pkgSelect.value = (CFG.packages.find((p) => p.popular) || CFG.packages.find((p) => !p.isFree)).id;
+        currentDiscount = 0; appliedCode = '';
+        updateOrderSummary();
+      }
+    }
+
+    (async function initDevice() {
+      try {
+        device = await KlyroDevice.get();
+        if (await KlyroDevice.freeUsedLocally()) { freeBlocked = true; applyFreeBlock(); return; }
+        if (CFG.apiEndpoint && CFG.apiEndpoint.startsWith('http') && device.deviceId) {
+          const url = CFG.apiEndpoint + '?action=freeStatus&deviceId=' + encodeURIComponent(device.deviceId) + '&fp=' + encodeURIComponent(device.fp || '');
+          const data = await (await fetch(url)).json();
+          if (data && data.status === 'ok' && data.used) { freeBlocked = true; applyFreeBlock(); }
+        }
+      } catch (e) { /* không báo sớm được thì thôi, server vẫn chặn khi gửi đơn */ }
+    })();
 
     $('order-code').textContent = orderId;
     $('copy-code').addEventListener('click', async (e) => {
@@ -230,6 +331,7 @@
       if (pkg.price === 0 && appliedCode) { currentDiscount = 0; appliedCode = ''; }
       $('giftcode-wrap').style.display = pkg.price === 0 ? 'none' : '';
       $('otp-wrap').classList.toggle('hidden', !(CFG.requireOtpForFree && pkg.price === 0));
+      $('email-hint').classList.toggle('hidden', pkg.price !== 0);
 
       const total = Math.max(0, pkg.price - currentDiscount);
       $('summary-pkg-name').textContent = pkg.name;
@@ -311,6 +413,7 @@
     $('otp-send-btn').addEventListener('click', async () => {
       const email = $('customer-email').value.trim();
       if (!emailOk(email)) return otpMsg('Hãy nhập email hợp lệ ở ô phía trên trước.', 'text-amber-400');
+      if (!isGoogleEmail(email)) return otpMsg('Gói miễn phí chỉ nhận email Google (đuôi @gmail.com).', 'text-rose-400');
       const btn = $('otp-send-btn');
       btn.disabled = true;
       try {
@@ -371,6 +474,7 @@
       e.preventDefault();
       $('form-error').classList.add('hidden');
       if (submitted) return;
+      refreshDeadlineSummary();
 
       const pkg = getPkg();
       const name = $('customer-name').value.trim();
@@ -382,6 +486,10 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Email chưa đúng định dạng.');
       if (contact.length < 3) return showError('Vui lòng nhập link Facebook hoặc số Zalo để Klyro liên hệ.');
       if (!/^https?:\/\/\S+$/i.test(link)) return showError('Link tài liệu phải bắt đầu bằng http:// hoặc https://');
+      const dlErr = deadlineError();
+      if (dlErr) return showError(dlErr);
+      if (pkg.isFree && freeBlocked) return showError('Thiết bị này đã dùng gói miễn phí rồi. Mỗi thiết bị chỉ được dùng 1 lần duy nhất.');
+      if (pkg.isFree && !isGoogleEmail(email)) return showError('Gói miễn phí chỉ nhận email Google (đuôi @gmail.com). Vui lòng dùng Gmail của bạn.');
       if (!CFG.apiEndpoint || !CFG.apiEndpoint.startsWith('http')) return showError('Website chưa được kết nối. Vui lòng liên hệ hỗ trợ.');
       if (CFG.requireOtpForFree && pkg.price === 0 && !/^\d{6}$/.test($('otp-input').value.trim())) {
         return showError('Vui lòng xác minh email: bấm "Gửi mã", rồi nhập mã 6 số nhận được trong email.');
@@ -391,6 +499,7 @@
       const oldLabel = btn.textContent;
       btn.disabled = true;
       btn.textContent = 'Đang gửi đơn...';
+      if (!device.deviceId) { try { device = await KlyroDevice.get(); } catch (_) {} }
 
       // Chỉ gửi "gói nào" + "mã nào"; số tiền do server tự tính
       const body = new URLSearchParams({
@@ -403,6 +512,10 @@
         contentLink: link,
         note: $('customer-note').value.trim(),
         otp: $('otp-input').value.trim(),
+        deadlineDate: $('deadline-date').value,
+        deadlineTime: $('deadline-time').value,
+        deviceId: device.deviceId || '',
+        fp: device.fp || '',
         website: $('website').value
       });
 
@@ -412,9 +525,10 @@
 
         if (data.status === 'success') {
           submitted = true;
+          if (pkg.isFree) KlyroDevice.markFreeUsed();
           const total = Math.max(0, pkg.price - currentDiscount);
           let text;
-          if (total === 0) text = 'Đơn miễn phí của bạn đã được duyệt. Klyro sẽ liên hệ khi bắt đầu làm. Hãy lưu lại mã đơn và email để tra cứu tiến độ.';
+          if (total === 0) text = 'Đơn miễn phí của bạn đã được duyệt. Klyro sẽ liên hệ khi bắt đầu làm. Hạn nhận file bạn chọn: ' + $('summary-deadline').textContent + '. Hãy lưu lại mã đơn và email để tra cứu tiến độ.';
           else if (payEnabled) text = 'Vui lòng chuyển khoản đúng số tiền, nội dung chuyển khoản chỉ ghi mã đơn ở trên (nếu lỡ ghi sai, bạn không cần lo: Klyro sẽ đối chiếu theo số tiền và thời gian, và liên hệ lại qua email). Klyro sẽ xác nhận sau khi nhận được tiền.';
           else text = 'Klyro sẽ gửi thông tin thanh toán qua liên hệ bạn đã nhập. Vui lòng chưa chuyển khoản trước khi nhận được thông tin đó. Hãy lưu lại mã đơn và email để tra cứu.';
           openModal('ok', 'Đã Nhận Đơn!', text);
@@ -432,5 +546,7 @@
       }
     });
   </script>
+  <script src="ai-config.js"></script>
+  <script src="ai-assistant.js"></script>
 </body>
 </html>

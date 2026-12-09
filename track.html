@@ -55,6 +55,8 @@
   </footer>
 
   <script src="klyro-config.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="ai-assistant.js"></script>
   <script>
     const form = document.getElementById('track-form');
     const idInput = document.getElementById('order-id');
@@ -129,6 +131,7 @@
             ['Mã đơn', data.orderId],
             ['Gói dịch vụ', data.packageName],
             ['Đặt lúc', data.createdAt || '—'],
+            ['Hạn nhận file', data.deadline || '—'],
             ['Trạng thái', data.statusText]
           ]);
         } else if (data.status === 'not_found') {

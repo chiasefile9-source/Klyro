@@ -17,6 +17,14 @@ const KLYRO_CONFIG = {
   // Phải khớp với REQUIRE_OTP_FOR_FREE trong Code.gs (cùng bật hoặc cùng tắt).
   requireOtpForFree: true,
 
+  // Gói miễn phí: chỉ nhận email Google (Gmail). Phải khớp với FREE_ALLOWED_EMAIL_DOMAINS trong Code.gs.
+  freeEmailDomains: ["gmail.com", "googlemail.com"],
+
+  // Thời gian nhận file (khách bắt buộc chọn khi đặt đơn). Không nhận đơn gấp trong ngày / qua ngày.
+  // Phải khớp với MIN_LEAD_DAYS, MAX_LEAD_DAYS, DEADLINE_HOUR_MIN/MAX trong Code.gs.
+  // minLeadDays: 2 = đặt hôm nay thì sớm nhất nhận vào ngày kia.
+  deadline: { minLeadDays: 2, maxLeadDays: 30, hourMin: 8, hourMax: 21, timezone: "Asia/Ho_Chi_Minh" },
+
   // Link Web App của Google Apps Script (Deploy > Web app)
   apiEndpoint: "https://script.google.com/macros/s/AKfycbxmGhpVaSxLhMlEWAim_LIzN34NO4nh7XYgpf9w-Pt_hp3ri5oY1LRe-y33SdwfCDg/exec",
 
@@ -43,11 +51,14 @@ const KLYRO_CONFIG = {
       originalPrice: 35000,
       badge: "🎁 Tặng 1 lần dùng",
       isFree: true,
+      slides: "3 - 5",
+      delivery: "2 - 3 ngày",
+      revisions: "không có lượt chỉnh sửa miễn phí",
       description: "Dành cho khách hàng mới trải nghiệm chất lượng thiết kế slide của Klyro.",
       features: [
         "Từ 3 - 5 slides mẫu định hình phong cách",
         "Bàn giao file PowerPoint (.pptx)",
-        "Giới hạn: Chỉ dùng 1 lần cho mỗi Gmail / SĐT",
+        "Giới hạn: mỗi email Google (Gmail), mỗi SĐT/liên hệ và mỗi thiết bị chỉ dùng 1 lần",
         "Thời gian giao: 2 - 3 ngày"
       ]
     },
@@ -57,13 +68,16 @@ const KLYRO_CONFIG = {
       price: 25000,
       originalPrice: 50000,
       badge: "🔥 Tiết kiệm nhất",
+      slides: "10 - 15",
+      delivery: "2 - 3 ngày",
+      revisions: "2 lượt",
       description: "Phù hợp bài thuyết trình nhóm, báo cáo môn học cần sự gọn gàng, nghiêm túc.",
       features: [
         "Từ 10 - 15 slides bố cục chuẩn mực",
         "Phối màu & font chữ đồng bộ",
         "Bàn giao file PowerPoint (.pptx) & PDF",
         "Hỗ trợ chỉnh sửa 2 lần miễn phí",
-        "Thời gian giao: Nhanh nhất 1 ngày - Muộn nhất 3 ngày"
+        "Thời gian giao: 2 - 3 ngày (không nhận đơn gấp trong ngày / qua ngày)"
       ]
     },
     {
@@ -73,6 +87,9 @@ const KLYRO_CONFIG = {
       originalPrice: 130000,
       badge: "⭐ Phổ biến nhất",
       popular: true,
+      slides: "15 - 22",
+      delivery: "2 - 4 ngày",
+      revisions: "3 lượt",
       description: "Đầu tư hình ảnh, hiệu ứng chuyển cảnh mượt mà để ghi điểm tuyệt đối.",
       features: [
         "Từ 15 - 22 slides thiết kế sáng tạo, độc bản",
@@ -80,21 +97,6 @@ const KLYRO_CONFIG = {
         "Tặng kèm bộ icon & hình ảnh minh họa",
         "Hỗ trợ chỉnh sửa 3 lần miễn phí",
         "Thời gian giao: 2 - 4 ngày"
-      ]
-    },
-    {
-      id: "vip",
-      name: "Gói Đồ Án / Cao Cấp (VIP)",
-      price: 144000,
-      originalPrice: 190000,
-      badge: "👑 Đầu tư chỉn chu",
-      description: "Dành cho đồ án tốt nghiệp, bài thuyết trình quan trọng cần chiều sâu nội dung.",
-      features: [
-        "Từ 25 - 35 slides thiết kế cao cấp A-Z",
-        "Hỗ trợ tóm tắt & biên tập lại nội dung thô",
-        "Thiết kế biểu đồ, infographic trực quan",
-        "Chỉnh sửa không giới hạn đến khi hoàn thiện",
-        "Thời gian giao: 3 ngày - tối đa 1 tuần"
       ]
     }
   ],
@@ -104,3 +106,6 @@ const KLYRO_CONFIG = {
   // Nhận xét thật của khách. Để [] thì mục này ẩn. Mỗi phần tử: { name: "Minh Anh", text: "...", role: "SV năm 2, ĐH ABC" }
   reviews: []
 };
+
+// Cho các script khác (trợ lý AI) đọc được cấu hình: "const" ở mức toàn cục không tự thành thuộc tính của window.
+window.KLYRO_CONFIG = KLYRO_CONFIG;
