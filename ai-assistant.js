@@ -81,6 +81,7 @@
         slides: String(p.slides || ''),
         delivery: String(p.delivery || ''),
         revisions: String(p.revisions || ''),
+        minLeadDays: Math.max(0, Number(p.minLeadDays) || 0),
         description: String(p.description || ''),
         features: Array.isArray(p.features) ? p.features.map(String) : []
       };
@@ -102,8 +103,16 @@
     return m ? { min: parseInt(m[1], 10), max: parseInt(m[2], 10) } : null;
   }
 
+  // Các gói có thời gian tối thiểu riêng (vd: Pro) — lấy từ klyro-config.js
+  function leadExtras() {
+    return PACKAGE_NAMES.filter(function (n) { return PACKAGES[n].minLeadDays > DL.minLeadDays; })
+      .map(function (n) { return 'gói ' + n + ' ít nhất ' + PACKAGES[n].minLeadDays + ' ngày'; });
+  }
+
   function leadText() {
-    return 'ngày nhận file phải cách ngày đặt ít nhất ' + DL.minLeadDays + ' ngày (Klyro không nhận đơn gấp trong ngày hoặc qua ngày)';
+    var ex = leadExtras();
+    return 'ngày nhận file phải cách ngày đặt ít nhất ' + DL.minLeadDays + ' ngày' + (ex.length ? ' (riêng ' + ex.join('; ') + ')' : '') +
+      ' (Klyro không nhận đơn gấp trong ngày hoặc qua ngày)';
   }
 
   var FREE_RULES =
@@ -606,7 +615,7 @@
     if (/\b(thoi gian (hoan thanh|giao|lam|nhan)|bao lau|giao trong bao lau|deadline|han (can )?(hoan thanh|nhan)|ngay nhan|gio nhan|chon (ngay|gio|thoi gian)|can gap|lam gap|don gap|gap khong|tre han|trong ngay|qua ngay|qua dem|ngay mai|hom nay|lay lien|lay ngay)\b/.test(t)) {
       return {
         text: 'Khi đặt đơn, bạn **bắt buộc chọn ngày và giờ cần nhận file**:\n' +
-          '• Sớm nhất: cách ngày đặt ' + DL.minLeadDays + ' ngày (đặt hôm nay thì chọn từ ngày kia)\n' +
+          '• Sớm nhất: cách ngày đặt ' + DL.minLeadDays + ' ngày (đặt hôm nay thì chọn từ ngày kia)' + (leadExtras().length ? '; riêng ' + leadExtras().join('; ') : '') + '\n' +
           '• Muộn nhất: trong vòng ' + DL.maxLeadDays + ' ngày tới\n' +
           '• Khung giờ: ' + DL.hourMin + 'h - ' + DL.hourMax + 'h\n\n' +
           '**Klyro không nhận đơn gấp trong ngày hoặc qua ngày** — hệ thống sẽ tự từ chối nếu chọn sớm hơn.\n\n' +
@@ -647,7 +656,7 @@
         text: 'Các bước đặt slide:\n' +
           '1. Chọn gói, điền tên, email, Facebook/Zalo liên hệ.\n' +
           '2. Dán link Google Docs/Drive chứa nội dung (mở quyền xem) và ghi chú tone màu, phong cách.\n' +
-          '3. **Chọn ngày giờ cần nhận file** (cách ngày đặt ít nhất ' + DL.minLeadDays + ' ngày).\n' +
+          '3. **Chọn ngày giờ cần nhận file** (cách ngày đặt ít nhất ' + DL.minLeadDays + ' ngày' + (leadExtras().length ? '; riêng ' + leadExtras().join('; ') : '') + ').\n' +
           '4. Gói miễn phí: dùng Gmail và nhập mã xác minh gửi về email. Gói trả phí: nhập mã giảm giá nếu có.\n' +
           '5. Gửi đơn, lưu **mã đơn** (dạng KLxxxxx) để tra cứu tiến độ.',
         actions: [orderAction('Mở trang đặt hàng', ''), scrollAction('Xem các gói', '#packages')],
@@ -801,8 +810,8 @@
    * Lớp 3: mô hình AI bên ngoài (tùy chọn)
    * ------------------------------------------------------------------ */
 
-  function buildSystemPrompt() {
-    var kb = {
+  function buildKb() {
+    return {
       dichVu: 'Klyro thiết kế slide PowerPoint theo yêu cầu cho học sinh, sinh viên tại Việt Nam.',
       lienHe: CONTACT,
       goiDichVu: PACKAGE_NAMES.map(function (name) {
@@ -828,6 +837,11 @@
       baoMat: 'Dữ liệu đơn lưu trên dịch vụ Google, không bán. Gói miễn phí lưu thêm mã thiết bị để giới hạn 1 lần/thiết bị.',
       suThat: SERVICE_FACTS
     };
+  }
+
+  // Chỉ dùng cho kết nối trực tiếp (openai/gemini). Với proxy Apps Script, system prompt nằm trên máy chủ.
+  function buildSystemPrompt() {
+    var kb = buildKb();
 
     return [
       'Bạn là "Klyro AI", trợ lý của Klyro — dịch vụ thiết kế slide PowerPoint theo yêu cầu.',
@@ -1083,7 +1097,7 @@
 
     if (!CFG.endpoint) return null;
 
-    var sys = buildSystemPrompt();
+    var sys = mode === 'apps-script' ? '' : buildSystemPrompt();
     var msgs = historyForRemote();
     if (!msgs.length) msgs = [{ role: 'user', content: redactSensitive(raw) }];
 
@@ -1095,8 +1109,8 @@
       body = {
         action: 'aiChat',
         locale: 'vi',
-        model: CFG.model || undefined,
-        messages: [{ role: 'system', content: sys }].concat(msgs)
+        kb: buildKb(),
+        messages: msgs
       };
     } else {
       headers['Content-Type'] = 'application/json';
@@ -1501,7 +1515,7 @@
       node.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       // Trang hiện tại không có mục này (vd: trang tra cứu) → về trang chủ đúng mục.
-      window.location.href = 'index-main.html' + target;
+      window.location.href = 'index.html' + target;
     }
   }
 

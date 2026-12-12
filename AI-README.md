@@ -6,9 +6,9 @@ Trợ lý hội thoại tiếng Việt, **chỉ** trả lời về dịch vụ s
 | Tệp | Vai trò |
 | --- | --- |
 | `ai-config.js` | Cấu hình (`window.KLYRO_AI_CONFIG`): bật/tắt, chế độ, endpoint proxy. **Không chứa khóa API.** |
-| `ai-assistant.js` | Phân loại phạm vi, kho kiến thức, giao diện chat, gọi proxy. |
+| `ai-assistant.js` | Phân loại phạm vi, kho kiến thức, giao diện chat, gọi proxy (chỉ gửi kho kiến thức + hội thoại, **không** gửi system prompt). |
 | `klyro-config.js` | Nguồn giá/gói/liên hệ/quy tắc thời gian mà chatbot đọc (không cần sửa giá ở chỗ khác trong chatbot). |
-| `apps-script/Code.gs` | Có hàm `aiChat_` (proxy Gemini, giữ khóa trên máy chủ). |
+| `apps-script/Code.gs` | Có hàm `aiChat_` (proxy Gemini). Giữ khóa **và system prompt** (`AI_SYSTEM_RULES`) trên máy chủ; lọc kho kiến thức từ trình duyệt; bảng giá chính thức lấy từ `PACKAGES`. |
 
 Thứ tự nạp script trên mỗi trang: `klyro-config.js` → `ai-config.js` → `ai-assistant.js`.
 
@@ -36,6 +36,7 @@ Chatbot không tra cứu đơn trong khung chat (tránh đòi email ở chỗ kh
 ## Bảo trì
 - Đổi giá/gói/thời gian: sửa `klyro-config.js` (và `Code.gs` cho phần tính tiền/kiểm tra thật). Chatbot tự cập nhật.
 - Thêm câu hỏi thường gặp: thêm nhánh `if` trong `localAnswer()` (trước khối `return` cuối).
+- Đổi quy tắc/giọng văn của AI: sửa `AI_SYSTEM_RULES` trong `Code.gs` (rồi triển khai phiên bản mới). Thêm mục kiến thức mới: thêm khóa vào `buildKb()` (ai-assistant.js) VÀ `AI_KB_KEYS` (Code.gs), nếu không máy chủ sẽ bỏ qua.
 - Thêm chủ đề bị từ chối: thêm mẫu trong `classify()` trước nhánh `isDesignRequest()` và câu từ chối trong `makeRefusal()`.
 - Tắt chatbot: `enabled: false`. Chỉ chạy tại chỗ: `mode: 'local'`.
 

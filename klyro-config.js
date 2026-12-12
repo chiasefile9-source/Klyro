@@ -23,10 +23,11 @@ const KLYRO_CONFIG = {
   // Thời gian nhận file (khách bắt buộc chọn khi đặt đơn). Không nhận đơn gấp trong ngày / qua ngày.
   // Phải khớp với MIN_LEAD_DAYS, MAX_LEAD_DAYS, DEADLINE_HOUR_MIN/MAX trong Code.gs.
   // minLeadDays: 2 = đặt hôm nay thì sớm nhất nhận vào ngày kia.
+  // Mỗi gói có thể có minLeadDays riêng (lớn hơn mức chung) — xem gói Pro bên dưới; phải khớp với PACKAGES trong Code.gs.
   deadline: { minLeadDays: 2, maxLeadDays: 30, hourMin: 8, hourMax: 21, timezone: "Asia/Ho_Chi_Minh" },
 
   // Link Web App của Google Apps Script (Deploy > Web app)
-  apiEndpoint: "https://script.google.com/macros/s/AKfycbxHA8Y99OUhPP0HcWwZk_OJvtj-U_vGBHqJyde977GkINdqnw6d-2cjI0R_OVGFlHvG/exec",
+  apiEndpoint: "https://script.google.com/macros/s/AKfycbxmGhpVaSxLhMlEWAim_LIzN34NO4nh7XYgpf9w-Pt_hp3ri5oY1LRe-y33SdwfCDg/exec",
 
   // Thông tin nhận thanh toán (VietQR).
   // enabled: false  -> trang thanh toán KHÔNG hiện mã QR, chỉ báo "Klyro sẽ gửi thông tin thanh toán qua liên hệ bạn đã nhập".
@@ -87,6 +88,7 @@ const KLYRO_CONFIG = {
       originalPrice: 130000,
       badge: "⭐ Phổ biến nhất",
       popular: true,
+      minLeadDays: 3,
       slides: "15 - 22",
       delivery: "2 - 4 ngày",
       revisions: "3 lượt",
@@ -96,7 +98,7 @@ const KLYRO_CONFIG = {
         "Hiệu ứng Morph & Animation chuyên sâu",
         "Tặng kèm bộ icon & hình ảnh minh họa",
         "Hỗ trợ chỉnh sửa 3 lần miễn phí",
-        "Thời gian giao: 2 - 4 ngày"
+        "Thời gian giao: 2 - 4 ngày (chọn ngày nhận file cách ngày đặt ít nhất 3 ngày)"
       ]
     }
   ],
