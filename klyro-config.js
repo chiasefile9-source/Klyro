@@ -36,8 +36,8 @@ const KLYRO_CONFIG = {
   // Lưu ý: "Zalopay" không phải mã ngân hàng của VietQR nên QR sẽ không quét được.
   payment: {
     enabled: true,
-    bankId: "TCB",
-    accountNo: "1907 7830 5290 16 ",
+    bankId: "Techcombank",
+    accountNo: "19077830529016",
     accountName: "NGUYEN VAN TUYEN",
     template: "compact2"
   },
