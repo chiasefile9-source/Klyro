@@ -35,10 +35,10 @@ const KLYRO_CONFIG = {
   // (VD: MB, VCB, TCB, ACB, BIDV, TPB...), accountNo là số tài khoản, accountName là tên chủ TK (in hoa, không dấu).
   // Lưu ý: "Zalopay" không phải mã ngân hàng của VietQR nên QR sẽ không quét được.
   payment: {
-    enabled: false,
-    bankId: "",
-    accountNo: "",
-    accountName: "",
+    enabled: true,
+    bankId: "TCB",
+    accountNo: "1907 7830 5290 16 ",
+    accountName: "NGUYEN VAN TUYEN",
     template: "compact2"
   },
 
