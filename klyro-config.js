@@ -27,7 +27,7 @@ const KLYRO_CONFIG = {
   deadline: { minLeadDays: 2, maxLeadDays: 30, hourMin: 8, hourMax: 21, timezone: "Asia/Ho_Chi_Minh" },
 
   // Link Web App của Google Apps Script (Deploy > Web app)
-  apiEndpoint: "https://script.google.com/macros/s/AKfycbxzszVnHwbbZMAh-AhjEBWlbsJLek3oMHzZ1X8OUKozGaNvlYuejLVNAZOi_tT06w_M/exec",
+  apiEndpoint: "https://script.google.com/macros/s/AKfycbx6N9u19NrRjCDQPMkK9asqa0JNzjOSujZSTv-uAWff3Sk1YSfw8jrpOLi1wRYTHZMf/exec",
 
   // Thông tin nhận thanh toán (VietQR).
   // enabled: false  -> trang thanh toán KHÔNG hiện mã QR, chỉ báo "Klyro sẽ gửi thông tin thanh toán qua liên hệ bạn đã nhập".
@@ -42,6 +42,25 @@ const KLYRO_CONFIG = {
     template: "compact2"
   },
 
+  // Điền ID thì banner cookie mới hiện; để "" là không chạy công cụ đó.
+  tracking: { gaId: "", fbPixelId: "", tiktokPixelId: "", retentionDays: 180 },
+
+  // Sửa câu chữ: sửa cả CONSENT_TEXTS trong Code.gs và đổi policyVersion ở hai nơi.
+  policyVersion: "2026-12-25.2",
+  consentTexts: {
+  "terms": "Tôi đồng ý với Điều khoản dịch vụ.",
+  "data": "Tôi đồng ý cho Klyro xử lý tên, email, liên hệ, tài liệu và ghi chú của tôi để thực hiện và hỗ trợ đơn hàng (lưu trên dịch vụ Google, máy chủ có thể ở nước ngoài).",
+  "device": "Tôi đồng ý cho Klyro tạo, lưu mã thiết bị và dấu vân tay trình duyệt để giới hạn gói miễn phí 1 lần mỗi thiết bị.",
+  "ads": "(Không bắt buộc) Tôi đồng ý nhận quảng cáo, ưu đãi của Klyro qua email hoặc Zalo.",
+  "analytics": "Cookie phân tích (Google Analytics): đo lượt truy cập để cải thiện website.",
+  "ai": "Tôi đồng ý gửi nội dung trò chuyện tới Google Gemini (máy chủ ở nước ngoài) để AI trả lời.",
+    "age": "Xác nhận độ tuổi của người dùng.",
+    "g_order": "Tôi là cha mẹ/người giám hộ, đồng ý cho Klyro nhận và xử lý dữ liệu của trẻ để đặt và thực hiện đơn slide (kể cả mã thiết bị nếu dùng gói miễn phí).",
+    "g_ai": "Tôi là cha mẹ/người giám hộ, đồng ý cho nội dung trò chuyện của trẻ được gửi tới Google Gemini (máy chủ nước ngoài).",
+    "g_tracking": "Tôi là cha mẹ/người giám hộ, đồng ý cho website của Klyro dùng cookie phân tích và quảng cáo (Google, Meta, TikTok) theo dõi hành vi của trẻ.",
+  "tracking": "Cookie quảng cáo (Facebook, TikTok Pixel): theo dõi hành vi để quảng cáo phù hợp."
+},
+
   // Danh sách các gói dịch vụ. Giá ở đây chỉ để HIỂN THỊ — giá tính tiền thật nằm ở Apps Script (Code.gs).
   // Nếu đổi giá, nhớ đổi cả hai nơi.
   packages: [
@@ -49,7 +68,6 @@ const KLYRO_CONFIG = {
       id: "free",
       name: "Gói Trải Nghiệm Miễn Phí (Free)",
       price: 0,
-      originalPrice: 35000,
       badge: "🎁 Tặng 1 lần dùng",
       isFree: true,
       slides: "3 - 5",
@@ -67,8 +85,7 @@ const KLYRO_CONFIG = {
       id: "basic",
       name: "Gói Tiêu Chuẩn (Standard)",
       price: 25000,
-      originalPrice: 50000,
-      badge: "🔥 Tiết kiệm nhất",
+      badge: "📘 Cho bài học",
       slides: "10 - 15",
       delivery: "2 - 3 ngày",
       revisions: "2 lượt",
@@ -85,8 +102,7 @@ const KLYRO_CONFIG = {
       id: "pro",
       name: "Gói Chuyên Nghiệp (Pro)",
       price: 90000,
-      originalPrice: 130000,
-      badge: "⭐ Phổ biến nhất",
+      badge: "✨ Nâng cao",
       popular: true,
       minLeadDays: 3,
       slides: "15 - 22",
@@ -100,7 +116,11 @@ const KLYRO_CONFIG = {
         "Hỗ trợ chỉnh sửa 3 lần miễn phí",
         "Thời gian giao: 2 - 4 ngày (chọn ngày nhận file cách ngày đặt ít nhất 3 ngày)"
       ]
-    }
+    },
+    { id: "custom", name: "Gói Tùy Chỉnh", price: 20000, badge: "Tự chọn", minSlides: 5, maxSlides: 60,
+      styles: { basic: { label: "Cơ bản", base: 25000, per: 15, minLeadDays: 2 }, pro: { label: "Chuyên nghiệp", base: 90000, per: 22, minLeadDays: 3 } },
+      slides: "5 - 60", description: "Bạn chọn phong cách thiết kế và số slide.",
+      features: ["Cơ bản: theo tỷ lệ 25.000đ / 15 slide (khoảng 1.667đ/slide), chất lượng như gói Tiêu Chuẩn, 2 lượt sửa", "Chuyên nghiệp: theo tỷ lệ 90.000đ / 22 slide (khoảng 4.091đ/slide), chất lượng như gói Pro, 3 lượt sửa", "Từ 5 đến 60 slide"] }
   ],
 
   // Mã giảm giá được tạo và quản lý tại trang admin-codes.html (lưu trên Google Sheet), không khai báo ở đây nữa.

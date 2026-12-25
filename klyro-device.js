@@ -173,6 +173,13 @@
       return Promise.all([getDeviceId(), getFingerprint()]).then(function (r) { return { deviceId: r[0], fp: r[1] }; });
     },
     freeUsedLocally: freeUsedAnywhere,
-    markFreeUsed: markFreeUsed
+    markFreeUsed: markFreeUsed,
+    forget: function () {
+      [ID_KEY, USED_KEY].forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+        document.cookie = k + '=; max-age=0; path=/';
+      });
+      try { indexedDB.deleteDatabase(DB_NAME); } catch (e) {}
+    }
   });
 })();

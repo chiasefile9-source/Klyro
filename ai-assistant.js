@@ -69,7 +69,7 @@
   var PACKAGES = {};
   (function buildPackages() {
     var list = Array.isArray(KC.packages) && KC.packages.length ? KC.packages : FALLBACK_PACKAGES;
-    list.forEach(function (p) {
+    list.filter(function (p) { return p.id !== 'custom'; }).forEach(function (p) {
       var shortName = SHORT_NAMES[p.id] ||
         String(p.name || p.id).replace(/\s*\(.*\)\s*$/, '').replace(/^Gói\s+/i, '').trim();
       PACKAGES[shortName] = {
@@ -123,7 +123,7 @@
     '• Không áp dụng mã giảm giá';
 
   var SERVICE_FACTS = [
-    'Klyro thiết kế slide PowerPoint theo yêu cầu cho học sinh, sinh viên; làm thủ công theo nội dung khách gửi qua link Google Docs/Drive (nhớ mở quyền xem).',
+    'Klyro thiết kế slide PowerPoint theo yêu cầu cho học sinh, sinh viên; làm thủ công theo nội dung khách gửi qua link Google Docs/Drive (chia sẻ quyền xem cho riêng cskh.klyro@gmail.com).',
     'Giá cố định theo gói, không tính theo từng slide: ' + PACKAGE_NAMES.map(function (n) {
       return n + ' ' + (PACKAGES[n].price === 0 ? '0đ' : money(PACKAGES[n].price)) + (PACKAGES[n].slides ? ' (' + PACKAGES[n].slides + ' slide)' : '');
     }).join('; ') + '.',
@@ -133,7 +133,7 @@
     'Chỉnh sửa miễn phí theo gói: ' + PACKAGE_NAMES.map(function (n) { return n + ' ' + (PACKAGES[n].revisions || 'không'); }).join('; ') + '. Đổi toàn bộ nội dung gốc sau khi đã lên khung thiết kế thì tính phí bổ sung theo thỏa thuận.',
     'Thời gian giao theo gói: ' + PACKAGE_NAMES.map(function (n) { return n + ' ' + PACKAGES[n].delivery; }).join('; ') + ', tính từ khi đơn đủ nội dung và (gói trả phí) đã xác nhận thanh toán.',
     'Đơn trả phí bắt đầu làm sau khi Klyro xác nhận đã nhận thanh toán. Chỉ chuyển khoản khi đã nhận hướng dẫn thanh toán từ Klyro hoặc theo thông tin hiển thị trên trang đặt hàng; nội dung chuyển khoản ghi mã đơn.',
-    'Hoàn tiền 100% nếu Klyro giao trễ hạn mà khách không đồng ý gia hạn, hoặc Klyro không thể thực hiện đơn; không hoàn tiền sau khi đã bàn giao đúng yêu cầu ban đầu.',
+    'Hoàn tiền 100% nếu Klyro giao trễ hạn mà khách không đồng ý gia hạn, hoặc Klyro không thể thực hiện đơn; không hoàn tiền sau khi đã bàn giao đúng yêu cầu ban đầu. Khiếu nại trong 7 ngày kể từ ngày nhận file; hoàn tiền trong 7 ngày làm việc sau khi được chấp nhận.',
     'Gói VIP đã ngừng; Klyro hiện có ' + PACKAGE_NAMES.length + ' gói: ' + PACKAGE_NAMES.join(', ') + '. Nhu cầu nhiều slide hơn gói cao nhất: khách liên hệ email để được tư vấn, không tự báo giá.',
     'Liên hệ chính thức: ' + CONTACT + (BRAND.facebook ? '; Facebook: fanpage Klyro' : '') + (BRAND.hours ? '; giờ làm việc ' + BRAND.hours : '') + '.',
     'Tra cứu đơn: vào trang Tra cứu đơn, nhập mã đơn (dạng KLxxxxx, nhận sau khi gửi đơn) và email đã dùng khi đặt. Không cần tạo tài khoản hay đăng nhập.'
@@ -583,6 +583,7 @@
         text: 'Chính sách hoàn tiền:\n' +
           '• **Hoàn 100%** nếu Klyro giao trễ hạn mà bạn không đồng ý gia hạn, hoặc Klyro không thể thực hiện đơn\n' +
           '• **Không hoàn** sau khi Klyro đã hoàn thiện và bàn giao đúng yêu cầu ban đầu của đơn\n\n' +
+          'Khiếu nại trong 7 ngày kể từ ngày nhận file; tiền hoàn được chuyển trong 7 ngày làm việc sau khi được chấp nhận.\n' +
           'Để yêu cầu hoàn tiền, bạn gửi email kèm mã đơn, email đã đặt hàng và lý do.',
         actions: [emailAction('Gửi yêu cầu hoàn tiền'), policyAction('Chính sách hoàn tiền', 'refund.html')],
         source: 'local'
@@ -655,7 +656,7 @@
       return {
         text: 'Các bước đặt slide:\n' +
           '1. Chọn gói, điền tên, email, Facebook/Zalo liên hệ.\n' +
-          '2. Dán link Google Docs/Drive chứa nội dung (mở quyền xem) và ghi chú tone màu, phong cách.\n' +
+          '2. Dán link Google Docs/Drive chứa nội dung (chia sẻ quyền xem cho cskh.klyro@gmail.com) và ghi chú tone màu, phong cách.\n' +
           '3. **Chọn ngày giờ cần nhận file** (cách ngày đặt ít nhất ' + DL.minLeadDays + ' ngày' + (leadExtras().length ? '; riêng ' + leadExtras().join('; ') : '') + ').\n' +
           '4. Gói miễn phí: dùng Gmail và nhập mã xác minh gửi về email. Gói trả phí: nhập mã giảm giá nếu có.\n' +
           '5. Gửi đơn, lưu **mã đơn** (dạng KLxxxxx) để tra cứu tiến độ.',
@@ -826,7 +827,7 @@
           thoiGianGiao: p.delivery
         };
       }),
-      quyTacGia: 'Giá cố định theo gói, không tính theo từng slide. Không có gói VIP.',
+      quyTacGia: 'Các gói có sẵn giá cố định. Riêng Gói Tùy Chỉnh: cơ bản tính tỷ lệ 25.000đ/15 slide, chuyên nghiệp 90.000đ/22 slide (Pro cao hơn vì thiết kế độc bản, Morph và animation, icon và hình minh họa, 3 lượt sửa), từ 5 đến 60 slide. Không có gói VIP.',
       ngayGioNhanFile: 'Khách bắt buộc chọn ngày giờ nhận file khi đặt; ' + leadText() + '; tối đa ' + DL.maxLeadDays + ' ngày tới; khung giờ ' + DL.hourMin + 'h-' + DL.hourMax + 'h.',
       goiMienPhi: 'Chỉ email Google (@gmail.com), xác minh bằng mã 6 số gửi về email; mỗi email, mỗi số điện thoại/liên hệ, mỗi thiết bị chỉ dùng 1 lần; không dùng mã giảm giá; không có lượt chỉnh sửa miễn phí.',
       quyTrinh: ['Chọn gói, điền thông tin liên hệ', 'Dán link Google Docs/Drive chứa nội dung', 'Chọn ngày giờ nhận file', 'Gửi đơn, lưu mã đơn dạng KLxxxxx'],
@@ -1089,10 +1090,15 @@
     return null;
   }
 
+  function aiAllowed() {
+    try { return sessionStorage.getItem('klyro_ai_ok') === KC.policyVersion && window.KlyroAge.ok('ai'); } catch (e) { return false; }
+  }
+
   async function callRemote(raw) {
     if (CFG.mode === 'local') return null;
 
     var mode = transport();
+    if (!aiAllowed()) return null; // chưa đồng ý: chỉ trả lời tại chỗ, không gửi đi đâu
     if (mode === 'gemini') return callGemini(raw);
 
     if (!CFG.endpoint) return null;
@@ -1108,6 +1114,9 @@
       headers['Content-Type'] = 'text/plain;charset=utf-8';
       body = {
         action: 'aiChat',
+        consent: true,
+        age: window.KlyroAge.fields('ai').age,
+        guardianToken: window.KlyroAge.fields('ai').guardianToken,
         locale: 'vi',
         kb: buildKb(),
         messages: msgs
@@ -1585,6 +1594,8 @@
       '</div>' +
       '<div id="kaiMessages" class="kai-messages" role="log" aria-live="polite"></div>' +
       '<div id="kaiChips" class="kai-chips"></div>' +
+      '<div id="kaiAge" style="padding:6px 12px;font-size:12px;max-height:35vh;overflow:auto"></div>' +
+      '<label style="display:flex;gap:8px;padding:6px 12px;font-size:12px"><input type="checkbox" id="kaiConsent"><span id="kaiConsentText"></span></label>' +
       '<form id="kaiForm" class="kai-form" autocomplete="off">' +
         '<textarea id="kaiInput" rows="1" maxlength="800" placeholder="Hỏi về gói, giá, ngày nhận file..." aria-label="Câu hỏi của bạn"></textarea>' +
         '<button id="kaiSend" type="submit" disabled>Gửi</button>' +
@@ -1627,6 +1638,18 @@
 
     els.fab.addEventListener('click', togglePanel);
     $('kaiClose').addEventListener('click', closePanel);
+    if (window.KlyroAge) window.KlyroAge.mount($('kaiAge'), 'ai');
+    $('kaiConsentText').textContent = (KC.consentTexts || {}).ai || '';
+    $('kaiConsent').checked = aiAllowed();
+    $('kaiConsent').addEventListener('change', function (e) {
+      var ok = e.target.checked, id = 'ai-' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+      try {
+        id = sessionStorage.getItem('klyro_ai_id') || id;
+        sessionStorage.setItem('klyro_ai_id', id);
+        if (ok) sessionStorage.setItem('klyro_ai_ok', KC.policyVersion); else sessionStorage.removeItem('klyro_ai_ok');
+      } catch (err) {}
+      fetch(KC.apiEndpoint, { method: 'POST', body: new URLSearchParams({ action: 'aiConsent', visitorId: id, agree: ok ? '1' : '0' }) }).catch(function () {});
+    });
     $('kaiClear').addEventListener('click', function () {
       try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
       messages = [];
