@@ -43,7 +43,7 @@ const KLYRO_CONFIG = {
   },
 
   // Điền ID thì banner cookie mới hiện; để "" là không chạy công cụ đó.
-  tracking: { gaId: "G-FNF3VN3H6P", fbPixelId: "", tiktokPixelId: "", retentionDays: 180 },
+  tracking: { gaId: "G-FNF3VN3H6P", fbPixelId: "", tiktokPixelId: "DCN6TJBC77U8PGS370IG", retentionDays: 180 },
 
   // Sửa câu chữ: sửa cả CONSENT_TEXTS trong Code.gs và đổi policyVersion ở hai nơi.
   policyVersion: "2026-12-25.2",
