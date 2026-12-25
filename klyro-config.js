@@ -36,9 +36,9 @@ const KLYRO_CONFIG = {
   // Lưu ý: "Zalopay" không phải mã ngân hàng của VietQR nên QR sẽ không quét được.
   payment: {
     enabled: false,
-    bankId: " ",
-    accountNo: " ",
-    accountName: " ",
+    bankId: "",
+    accountNo: "",
+    accountName: "",
     template: "compact2"
   },
 
