@@ -30,7 +30,7 @@ const KLYRO_CONFIG = {
   deadline: { minLeadDays: 2, maxLeadDays: 30, hourMin: 8, hourMax: 21, timezone: "Asia/Ho_Chi_Minh" },
 
   // Link Web App của Google Apps Script (Deploy > Web app)
-  apiEndpoint: "https://script.google.com/macros/s/AKfycbxPwxjANld1Dk09Fmc5T5oYWD21n4r9GDAWb8rEDIUBiGjMfIawnWxVeHxSqdI5CeJW/exec",
+  apiEndpoint: "https://script.google.com/macros/library/d/1-5URVjQZhHGUgk_d1MnVqQkUcvblU0ZBg_JO10K-yN-aqVsiWSLa-wLK/19",
 
   // Thông tin nhận thanh toán (VietQR).
   // enabled: false  -> trang thanh toán KHÔNG hiện mã QR, chỉ báo "Klyro sẽ gửi thông tin thanh toán qua liên hệ bạn đã nhập".
