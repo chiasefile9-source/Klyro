@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Klyro — Thiết kế slide chỉn chu cho học sinh, sinh viên</title>
   <meta name="description" content="Klyro nhận thiết kế slide PowerPoint cho học sinh, sinh viên: làm thủ công theo nội dung của bạn, bạn tự chọn ngày giờ nhận file (không nhận đơn gấp trong ngày), có gói trải nghiệm miễn phí.">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#fdfdfb">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Klyro — Thiết kế slide cho học sinh, sinh viên">
   <meta property="og:description" content="Slide gọn gàng, dễ nhìn, làm thủ công theo nội dung của bạn. Bạn tự chọn ngày giờ nhận file.">
@@ -15,11 +15,11 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ww.klyro.gt.tc/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #09090b; color: #fafafa; overflow-x: hidden; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #09090b; color: #fafafa; overflow-x: hidden; }
     .glass { background: rgba(24, 24, 27, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .hero-glow { background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.22), rgba(14, 165, 233, 0.08) 45%, transparent 75%); }
     details > summary { cursor: pointer; list-style: none; }
@@ -28,14 +28,14 @@
     .faq-plus { transition: transform .15s; }
   </style>
   <link rel="stylesheet" href="tailwind.css">
+<link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body class="antialiased selection:bg-indigo-500 selection:text-white">
 
   <header class="sticky top-0 z-40 glass border-b border-zinc-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight shrink-0">
-        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-sm text-white shadow-md shadow-indigo-500/30">K</span>
-        <span id="brand-name">Klyro</span>
+        <img src="logo.png" alt="Klyro" class="brand-logo"><span id="brand-name" hidden>Klyro</span>
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
@@ -52,28 +52,24 @@
   </header>
 
   <section class="hero-glow pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold mb-6">
-        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-        Làm trực tiếp bởi người thật — chăm chút từng trang chiếu
-      </div>
+    <div class="max-w-6xl mx-auto">
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5 bg-gradient-to-br from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
-        Làm Slide Gọn Gàng, Dễ Nhìn Để Bạn Tự Tin Thuyết Trình
-      </h1>
-      <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+          Slide gọn, dễ nhìn.<br>Bạn chỉ cần lo phần thuyết trình.
+        </h1>
+      <p class="text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
         Mỗi bộ slide tại Klyro đều được sắp xếp bố cục và chọn lọc hình ảnh thủ công theo đúng nội dung của bạn. Tụi mình <strong class="text-zinc-200">không nhận đơn gấp trong ngày hay qua ngày</strong> — bạn chọn ngày giờ nhận file, <strong class="text-zinc-200">sớm nhất sau 2 ngày</strong> (gói chuyên nghiệp: 3 ngày) kể từ lúc đặt, để giữ chất lượng ổn định.
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-3.5">
+      <div class="flex flex-wrap items-center gap-3.5">
         <a href="#packages" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:opacity-95 font-bold text-sm sm:text-base text-white shadow-lg shadow-indigo-500/30 transition whitespace-nowrap">Xem bảng gói dịch vụ</a>
         <a href="track.html" class="px-6 py-3.5 rounded-2xl glass hover:bg-zinc-800/80 font-semibold text-sm sm:text-base text-zinc-200 transition whitespace-nowrap">Theo dõi tiến độ đơn</a>
-        <button type="button" data-kai-open class="px-6 py-3.5 rounded-2xl glass hover:bg-zinc-800/80 font-semibold text-sm sm:text-base text-sky-300 transition whitespace-nowrap">✦ Hỏi Klyro AI</button>
+        <button type="button" data-kai-open class="px-6 py-3.5 rounded-2xl glass hover:bg-zinc-800/80 font-semibold text-sm sm:text-base text-sky-300 transition whitespace-nowrap">Hỏi Klyro AI</button>
       </div>
     </div>
   </section>
 
   <section id="packages" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 scroll-mt-20">
     <div class="text-center max-w-2xl mx-auto mb-10">
-      <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Bảng Giá Dành Cho Học Sinh, Sinh Viên</h2>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Bảng giá cho học sinh, sinh viên</h2>
       <p class="text-sm sm:text-base text-zinc-400">Mức giá vừa phải để bạn dễ cân đối chi phí học tập, có gói trải nghiệm miễn phí dùng 1 lần cho mỗi email Google, số điện thoại/liên hệ và thiết bị.</p>
     </div>
     <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -95,7 +91,7 @@
   </section>
 
   <section id="how" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12 scroll-mt-20">
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-8">Đặt Slide Như Thế Nào?</h2>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-8">Đặt slide như thế nào?</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <div class="glass rounded-3xl p-6">
         <div class="text-sky-400 font-extrabold text-2xl mb-2">1</div>
@@ -118,11 +114,11 @@
   <section id="policy" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <div class="glass rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
       <div>
-        <div class="text-sky-400 font-bold text-base mb-1.5">Tự Chọn Ngày Giờ Nhận File</div>
+        <div class="text-sky-400 font-bold text-base mb-1.5">Tự chọn ngày giờ nhận file</div>
         <p class="text-sm text-zinc-400 leading-relaxed">Bạn chọn ngày giờ cần nhận file khi đặt. Sớm nhất là 2 ngày sau ngày đặt, không nhận đơn gấp trong ngày hoặc qua ngày.</p>
       </div>
       <div>
-        <div class="text-indigo-400 font-bold text-base mb-1.5">Gói Free Giới Hạn 1 Lần</div>
+        <div class="text-indigo-400 font-bold text-base mb-1.5">Gói miễn phí dùng 1 lần</div>
         <p class="text-sm text-zinc-400 leading-relaxed">Chỉ nhận email Google (Gmail). Mỗi email, mỗi số điện thoại/liên hệ và mỗi thiết bị chỉ áp dụng 1 lần duy nhất để bạn thử cách làm việc của Klyro.</p>
       </div>
       <div>
@@ -201,9 +197,9 @@
   </footer>
 
   <script src="klyro-config.js"></script>
-  <script src="consent.js"></script>
+  <script src="consent.js?v=3"></script>
   <script src="ai-config.js"></script>
-  <script src="ai-assistant.js"></script>
+  <script src="ai-assistant.js?v=2"></script>
   <script>
     (function () {
       const C = (typeof KLYRO_CONFIG !== "undefined") ? KLYRO_CONFIG : {};

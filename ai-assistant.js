@@ -1545,28 +1545,28 @@
    * ------------------------------------------------------------------ */
 
   var KAI_CSS =
-    '.kai-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#4f46e5);color:#fff;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(79,70,229,.7)}' +
+    '.kai-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#3b82f6);color:#fff;font:700 14px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(79,70,229,.7)}' +
     '.kai-fab:hover{filter:brightness(1.08)}' +
     '.kai-fab:focus-visible,.kai-panel button:focus-visible,.kai-panel textarea:focus-visible,.kai-panel a:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}' +
-    '.kai-panel{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-direction:column;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100dvh - 110px));background:rgba(24,24,27,.97);color:#fafafa;border:1px solid rgba(255,255,255,.1);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);font:400 14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}' +
+    '.kai-panel{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-direction:column;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100dvh - 110px));background:rgba(24,24,27,.97);color:#fafafa;border:1px solid rgba(255,255,255,.1);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);font:400 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}' +
     '.kai-panel[hidden]{display:none}' +
     '.kai-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(9,9,11,.6)}' +
     '.kai-title{display:flex;align-items:center;gap:10px}' +
     '.kai-title strong{display:block;font-size:14px}' +
     '.kai-title small{display:block;font-size:11px;color:#a1a1aa}' +
-    '.kai-logo{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0ea5e9,#4f46e5);font-size:15px}' +
+    '.kai-logo{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0ea5e9,#3b82f6);font-size:15px}' +
     '.kai-head-actions{display:flex;gap:6px}' +
-    '.kai-head-actions button{border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#d4d4d8;padding:6px 10px;font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}' +
+    '.kai-head-actions button{border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#d4d4d8;padding:6px 10px;font:600 12px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
     '.kai-head-actions button:hover{background:rgba(255,255,255,.14)}' +
     '.kai-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}' +
     '.kai-msg{display:flex;gap:8px;max-width:92%}' +
     '.kai-user{align-self:flex-end;flex-direction:row-reverse}' +
     '.kai-bot-avatar{flex:none;width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(99,102,241,.25);color:#a5b4fc;font-size:12px}' +
     '.kai-bubble{padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.07);word-break:break-word}' +
-    '.kai-user .kai-bubble{background:linear-gradient(135deg,#0ea5e9,#4f46e5);color:#fff}' +
+    '.kai-user .kai-bubble{background:linear-gradient(135deg,#0ea5e9,#3b82f6);color:#fff}' +
     '.kai-bubble strong{font-weight:700;color:#fff}' +
     '.kai-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}' +
-    '.kai-action{display:inline-block;border:1px solid rgba(129,140,248,.45);border-radius:999px;background:rgba(99,102,241,.15);color:#c7d2fe;padding:5px 11px;font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}' +
+    '.kai-action{display:inline-block;border:1px solid rgba(129,140,248,.45);border-radius:999px;background:rgba(99,102,241,.15);color:#c7d2fe;padding:5px 11px;font:600 12px "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;cursor:pointer}' +
     '.kai-action:hover{background:rgba(99,102,241,.3)}' +
     '.kai-typing .kai-bubble{display:flex;gap:4px;align-items:center;padding:12px}' +
     '.kai-typing i{width:6px;height:6px;border-radius:50%;background:#a1a1aa;animation:kaiDot 1s infinite ease-in-out}' +
@@ -1574,12 +1574,12 @@
     '@keyframes kaiDot{0%,80%,100%{opacity:.3}40%{opacity:1}}' +
     '.kai-chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}' +
     '.kai-chips::-webkit-scrollbar{display:none}' +
-    '.kai-chip{flex:none;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:transparent;color:#d4d4d8;padding:5px 11px;font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
+    '.kai-chip{flex:none;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:transparent;color:#d4d4d8;padding:5px 11px;font:600 12px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
     '.kai-chip:hover{background:rgba(255,255,255,.08)}' +
     '.kai-form{display:flex;align-items:flex-end;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08)}' +
-    '.kai-form textarea{flex:1;resize:none;max-height:110px;border:1px solid #3f3f46;border-radius:14px;background:#09090b;color:#fafafa;padding:9px 12px;font:400 14px/1.4 "Plus Jakarta Sans",system-ui,sans-serif}' +
+    '.kai-form textarea{flex:1;resize:none;max-height:110px;border:1px solid #3f3f46;border-radius:14px;background:#09090b;color:#fafafa;padding:9px 12px;font:400 14px/1.4 "Be Vietnam Pro",system-ui,sans-serif}' +
     '.kai-form textarea::placeholder{color:#71717a}' +
-    '.kai-form button{border:0;border-radius:14px;background:linear-gradient(135deg,#0ea5e9,#4f46e5);color:#fff;padding:9px 16px;font:700 13px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}' +
+    '.kai-form button{border:0;border-radius:14px;background:linear-gradient(135deg,#0ea5e9,#3b82f6);color:#fff;padding:9px 16px;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
     '.kai-form button:disabled{opacity:.45;cursor:not-allowed}' +
     '.kai-note{margin:0;padding:0 14px 10px;font-size:11px;color:#71717a;text-align:center}' +
     '@media (max-width:480px){.kai-panel{right:8px;left:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.kai-fab span{display:none}.kai-fab{padding:14px 16px}}' +

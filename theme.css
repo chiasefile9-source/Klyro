@@ -1,0 +1,59 @@
+:root{color-scheme:light;--ink:#0b2d6b;--muted:#47517a;--acc:#2563eb}
+body{background:#fdfdfb linear-gradient(#dfe6fb 1px,transparent 1px) 0 0/28px 28px!important;background-image:linear-gradient(#dfe6fb 1px,transparent 1px),linear-gradient(90deg,#dfe6fb 1px,transparent 1px)!important;color:var(--ink)!important;font-family:'Be Vietnam Pro',sans-serif!important}
+/* chữ: chỉ một phông Be Vietnam Pro, phân cấp bằng cỡ và độ đậm */
+body{line-height:1.6}
+h1,h2,h3,.brand-note{font-family:'Be Vietnam Pro',sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.3;text-wrap:balance}
+h1{font-size:2rem}
+h2{font-size:1.75rem}
+h3{font-size:1.125rem}
+.hero-glow h1{font-size:clamp(2rem,5vw,3.25rem)!important;line-height:1.25}
+.font-extrabold{font-weight:700}
+.brand-logo{height:40px;width:auto;display:block}
+[class*="shadow-"]{box-shadow:none!important}
+[class*="text-white"],[class*="text-zinc-1"],[class*="text-zinc-2"],[class*="text-zinc-3"]{color:var(--ink)!important}
+[class*="text-zinc-4"],[class*="text-zinc-5"],[class*="text-zinc-6"]{color:var(--muted)!important}
+[class*="text-sky-"],[class*="text-indigo-"]{color:var(--acc)!important}
+[class*="text-emerald-"]{color:#1f6b45!important}[class*="text-amber-"],[class*="text-yellow-"]{color:#8a5a00!important}[class*="text-rose-"],[class*="text-red-"]{color:#a81d2d!important}
+[class*="bg-zinc-9"]{background-color:#fff!important}
+[class*="bg-zinc-8"],[class*="bg-zinc-7"],[class*="bg-indigo-500/"],[class*="bg-sky-500/"]{background-color:#e3f4fd!important}
+[class*="border-zinc-"],[class*="border-white"],[class*="border-indigo-"],[class*="border-sky-"]{border-color:#b9c4ea!important}
+.glass{background:#fff!important;border:1.5px solid #b9c4ea!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header.glass{border-width:0 0 1.5px!important}
+.rounded-3xl,.rounded-2xl{border-radius:14px 4px 14px 4px!important}
+[class*="bg-gradient"],[class~="bg-indigo-600"],[class~="bg-indigo-500"]{background:var(--acc)!important;color:#fff!important}
+[class*="bg-gradient"] *{color:#fff!important}
+.bg-clip-text{background:none!important;-webkit-text-fill-color:currentColor}
+input,select,textarea{background-color:#fff!important;color:var(--ink)!important;border:1.5px solid #9daada!important}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.hero-glow{background:none!important}
+.hero-glow h1{color:var(--ink)!important}
+/* thẻ gói như giấy ghi chú */
+#packages-grid>div,#how .grid>div{position:relative;box-shadow:3px 5px 0 rgba(23,37,84,.1)!important}
+#packages-grid>div::before,#how .grid>div::before{content:"";position:absolute;top:-11px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(56,189,248,.4);transform:rotate(-3deg)}
+#packages-grid{padding-top:12px}
+@media(min-width:768px){
+#packages-grid>div:nth-child(odd),#how .grid>div:nth-child(odd){transform:rotate(-.8deg)}
+#packages-grid>div:nth-child(even),#how .grid>div:nth-child(even){transform:rotate(.8deg)}
+#packages-grid>div.md\:col-span-3{transform:none}
+}
+/* khung chat Klyro AI: cùng phông và màu với trang */
+#kaiRoot,#kaiRoot button,#kaiRoot textarea,#kaiRoot a{font-family:'Be Vietnam Pro',sans-serif}
+#kaiRoot .kai-fab{background:var(--acc);box-shadow:none}
+#kaiRoot .kai-panel{background:#fff;color:var(--ink);border:1.5px solid #b9c4ea;border-radius:14px;box-shadow:0 12px 32px rgba(23,37,84,.18);line-height:1.6}
+#kaiRoot .kai-head{background:#e3f4fd;border-bottom:1px solid #b9c4ea}
+#kaiRoot .kai-title strong{font-size:15px}
+#kaiRoot .kai-title small,#kaiRoot .kai-note{color:var(--muted);font-size:12px}
+#kaiRoot .kai-logo{background:var(--acc);color:#fff}
+#kaiRoot .kai-head-actions button{background:#fff;color:var(--ink)}
+#kaiRoot .kai-bubble{background:#eef2fc;color:var(--ink);border-radius:12px;font-size:14px}
+#kaiRoot .kai-bubble strong{color:inherit}
+#kaiRoot .kai-user .kai-bubble{background:var(--acc);color:#fff}
+#kaiRoot .kai-bot-avatar{background:#e3f4fd;color:var(--acc)}
+#kaiRoot .kai-action,#kaiRoot .kai-chip{background:#fff;color:var(--acc);border:1px solid #b9c4ea;font-weight:500}
+#kaiRoot .kai-form,#kaiRoot .kai-chips{border-color:#b9c4ea}
+#kaiRoot .kai-form textarea{border-radius:10px}
+#kaiRoot .kai-form button{background:var(--acc);border-radius:10px}
+/* banner cookie theo màu của trang */
+html body #kc{background:#fff;color:var(--ink);border:1.5px solid #b9c4ea;box-shadow:0 12px 32px rgba(23,37,84,.18)}
+html body #kc button,html body #kc-open{background:#fff;color:var(--ink);border:1.5px solid #9daada}

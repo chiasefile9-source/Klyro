@@ -101,7 +101,7 @@
       .catch(function () { msg.textContent = 'Không gửi được. Hãy email cho Klyro.'; });
   });
 
-  if (!(T.gaId || T.fbPixelId || T.tiktokPixelId)) return;
+  // Banner luôn hiện; mã theo dõi chỉ chạy khi đã điền ID và khách đồng ý
 
   function read() {
     try {
