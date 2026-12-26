@@ -42,7 +42,40 @@
     }
   };
 
+  // Trả '' khi chưa cấu hình; ngược lại tải Turnstile và lấy một mã dùng một lần
+  var botScript;
+  function botToken() {
+    if (!CFG.turnstileSiteKey) return Promise.resolve('');
+    botScript = botScript || new Promise(function (ok, fail) {
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.onload = ok; s.onerror = function () { botScript = null; s.remove(); fail(new Error('captcha')); };
+      document.head.appendChild(s);
+    });
+    return botScript.then(function () {
+      return new Promise(function (ok, fail) {
+        var el = document.createElement('div');
+        el.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147483647';
+        document.body.appendChild(el);
+        var id;
+        function end(f, v) { setTimeout(function () { window.turnstile.remove(id); el.remove(); }, 0); f(v); }
+        id = window.turnstile.render(el, {
+          sitekey: CFG.turnstileSiteKey, appearance: 'interaction-only',
+          callback: function (t) { end(ok, t); },
+          'error-callback': function () { end(fail, new Error('captcha')); }
+        });
+      });
+    });
+  }
+  window.KlyroBot = { token: botToken };
+
   function send(data) {
+    if (data.action === 'guardianCode' || data.action === 'withdrawCode') {
+      return botToken().then(function (t) { data.captcha = t; return post(data); });
+    }
+    return post(data);
+  }
+  function post(data) {
     return fetch(CFG.apiEndpoint, { method: 'POST', body: new URLSearchParams(data), keepalive: true });
   }
 

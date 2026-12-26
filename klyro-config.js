@@ -17,6 +17,9 @@ const KLYRO_CONFIG = {
   // Phải khớp với REQUIRE_OTP_FOR_FREE trong Code.gs (cùng bật hoặc cùng tắt).
   requireOtpForFree: true,
 
+  // Site key Cloudflare Turnstile (chống bot). Để "" là tắt. Secret key đặt trong Apps Script: TURNSTILE_SECRET.
+  turnstileSiteKey: "",
+
   // Gói miễn phí: chỉ nhận email Google (Gmail). Phải khớp với FREE_ALLOWED_EMAIL_DOMAINS trong Code.gs.
   freeEmailDomains: ["gmail.com", "googlemail.com"],
 
@@ -27,7 +30,7 @@ const KLYRO_CONFIG = {
   deadline: { minLeadDays: 2, maxLeadDays: 30, hourMin: 8, hourMax: 21, timezone: "Asia/Ho_Chi_Minh" },
 
   // Link Web App của Google Apps Script (Deploy > Web app)
-  apiEndpoint: "https://script.google.com/macros/s/AKfycbxPwxjANld1Dk09Fmc5T5oYWD21n4r9GDAWb8rEDIUBiGjMfIawnWxVeHxSqdI5CeJW/exec",
+  apiEndpoint: "https://script.google.com/macros/s/AKfycbx6N9u19NrRjCDQPMkK9asqa0JNzjOSujZSTv-uAWff3Sk1YSfw8jrpOLi1wRYTHZMf/exec",
 
   // Thông tin nhận thanh toán (VietQR).
   // enabled: false  -> trang thanh toán KHÔNG hiện mã QR, chỉ báo "Klyro sẽ gửi thông tin thanh toán qua liên hệ bạn đã nhập".
@@ -35,18 +38,18 @@ const KLYRO_CONFIG = {
   // (VD: MB, VCB, TCB, ACB, BIDV, TPB...), accountNo là số tài khoản, accountName là tên chủ TK (in hoa, không dấu).
   // Lưu ý: "Zalopay" không phải mã ngân hàng của VietQR nên QR sẽ không quét được.
   payment: {
-    enabled: false,
-    bankId: "",
-    accountNo: "",
-    accountName: "",
+    enabled: true,
+    bankId: "TCB",
+    accountNo: "19077830529016",
+    accountName: "NGUYEN VAN TUYEN",
     template: "compact2"
   },
 
   // Điền ID thì banner cookie mới hiện; để "" là không chạy công cụ đó.
-  tracking: { gaId: "G-FNF3VN3H6P", fbPixelId: "", tiktokPixelId: "DCN6TJBC77U8PGS370IG", retentionDays: 180 },
+  tracking: { gaId: "", fbPixelId: "", tiktokPixelId: "", retentionDays: 180 },
 
   // Sửa câu chữ: sửa cả CONSENT_TEXTS trong Code.gs và đổi policyVersion ở hai nơi.
-  policyVersion: "2026-12-25.2",
+  policyVersion: "2026-12-26.1",
   consentTexts: {
   "terms": "Tôi đồng ý với Điều khoản dịch vụ.",
   "data": "Tôi đồng ý cho Klyro xử lý tên, email, liên hệ, tài liệu và ghi chú của tôi để thực hiện và hỗ trợ đơn hàng (lưu trên dịch vụ Google, máy chủ có thể ở nước ngoài).",
@@ -106,7 +109,7 @@ const KLYRO_CONFIG = {
       popular: true,
       minLeadDays: 3,
       slides: "15 - 22",
-      delivery: "2 - 4 ngày",
+      delivery: "3 - 4 ngày",
       revisions: "3 lượt",
       description: "Đầu tư hình ảnh, hiệu ứng chuyển cảnh mượt mà để ghi điểm tuyệt đối.",
       features: [
@@ -114,7 +117,7 @@ const KLYRO_CONFIG = {
         "Hiệu ứng Morph & Animation chuyên sâu",
         "Tặng kèm bộ icon & hình ảnh minh họa",
         "Hỗ trợ chỉnh sửa 3 lần miễn phí",
-        "Thời gian giao: 2 - 4 ngày (chọn ngày nhận file cách ngày đặt ít nhất 3 ngày)"
+        "Thời gian giao: 3 - 4 ngày (chọn ngày nhận file cách ngày đặt ít nhất 3 ngày)"
       ]
     },
     { id: "custom", name: "Gói Tùy Chỉnh", price: 20000, badge: "Tự chọn", minSlides: 5, maxSlides: 60,

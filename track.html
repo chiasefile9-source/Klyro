@@ -124,8 +124,11 @@
       btn.textContent = 'Đang kiểm tra...';
       try {
         const url = KLYRO_CONFIG.apiEndpoint + '?action=search&orderId=' + encodeURIComponent(orderId) + '&email=' + encodeURIComponent(email);
-        const res = await fetch(url);
-        const data = await res.json();
+        let data = await (await fetch(url)).json();
+        if (data.status === 'rate_limited' && KLYRO_CONFIG.turnstileSiteKey) {
+          const token = await KlyroBot.token();
+          data = await (await fetch(url + '&captcha=' + encodeURIComponent(token))).json();
+        }
 
         if (data.status === 'found') {
           show('ok', 'Đã tìm thấy đơn hàng', [

@@ -153,7 +153,8 @@
       <p id="modal-order-id" class="font-mono text-xl text-indigo-400 font-bold mb-4 select-all"></p>
       <p id="modal-text" class="text-sm text-zinc-300 mb-6 leading-relaxed"></p>
       <div class="flex flex-col gap-2.5">
-        <a id="modal-track" href="track.html" class="block w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold transition">Tra cứu đơn này</a>
+        <button type="button" id="modal-close" class="hidden w-full py-3 mb-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-semibold transition">Xem mã QR thanh toán</button>
+        <a id="modal-track" target="_blank" rel="noopener" href="track.html" class="block w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold transition">Tra cứu đơn này</a>
         <a href="index.html" class="block w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-semibold transition">Về trang chủ</a>
       </div>
     </div>
@@ -335,6 +336,12 @@
         add('p', 'text-xs text-zinc-400', 'Bạn chỉ cần điền thông tin và gửi đơn. Klyro sẽ liên hệ khi bắt đầu làm.');
         return;
       }
+      // Chưa có đơn thì chưa hiện QR, tránh khách chuyển tiền cho đơn không tồn tại
+      if (!submitted) {
+        add('h3', 'font-bold mb-1', 'Thanh toán sau khi gửi đơn');
+        add('p', 'text-xs text-zinc-400 leading-relaxed', payEnabled ? 'Mã QR sẽ hiện ở đây sau khi đơn được gửi thành công. Vui lòng chưa chuyển khoản trước đó.' : 'Klyro sẽ gửi thông tin thanh toán sau khi nhận đơn. Vui lòng chưa chuyển khoản trước đó.');
+        return;
+      }
       if (!payEnabled) {
         add('h3', 'font-bold mb-1', 'Thanh toán sau khi gửi đơn');
         add('p', 'text-xs text-zinc-400 leading-relaxed', 'Sau khi nhận đơn, Klyro sẽ gửi thông tin thanh toán qua email / Facebook / Zalo bạn đã nhập. Vui lòng chưa chuyển khoản trước khi nhận được thông tin đó.');
@@ -371,6 +378,7 @@
     }
 
     function updateOrderSummary() {
+      if (submitted) return; // đã gửi đơn: giữ nguyên số tiền và QR
       const pkg = getPkg();
 
       // Gói miễn phí không dùng mã giảm giá
@@ -439,6 +447,7 @@
 
     async function otpCall(action, extra) {
       const body = new URLSearchParams(Object.assign(KlyroAge.fields('order'), { action, email: $('customer-email').value.trim(), consentData: ticked('c-data'), consentDevice: ticked('c-device') }, extra || {}));
+      if (action === 'sendOtp') body.set('captcha', await KlyroBot.token());
       const res = await fetch(CFG.apiEndpoint, { method: 'POST', body });
       return res.json();
     }
@@ -523,6 +532,12 @@
       $('success-modal').classList.add('flex');
     }
 
+    $('modal-close').addEventListener('click', () => {
+      $('success-modal').classList.add('hidden');
+      $('success-modal').classList.remove('flex');
+      $('pay-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
     $('order-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       $('form-error').classList.add('hidden');
@@ -589,7 +604,11 @@
         if (data.status === 'success') {
           submitted = true;
           if (pkg.isFree) KlyroDevice.markFreeUsed();
-          const total = Math.max(0, pkg.price - currentDiscount);
+          // Số tiền lấy theo server
+          const total = Number(data.total);
+          $('summary-total').textContent = formatVND(total);
+          renderPayBox(total);
+          $('modal-close').classList.toggle('hidden', !(total > 0 && payEnabled));
           let text;
           if (total === 0) text = 'Đơn miễn phí của bạn đã được duyệt. Klyro sẽ liên hệ khi bắt đầu làm. Hạn nhận file bạn chọn: ' + $('summary-deadline').textContent + '. Hãy lưu lại mã đơn và email để tra cứu tiến độ.';
           else if (payEnabled) text = 'Vui lòng chuyển khoản đúng số tiền, nội dung chuyển khoản chỉ ghi mã đơn ở trên (nếu lỡ ghi sai, bạn không cần lo: Klyro sẽ đối chiếu theo số tiền và thời gian, và liên hệ lại qua email). Klyro sẽ xác nhận sau khi nhận được tiền.';

@@ -61,7 +61,7 @@
     { id: 'basic', name: 'Gói Tiêu Chuẩn (Standard)', price: 25000, slides: '10 - 15', delivery: '2 - 3 ngày', revisions: '2 lượt',
       description: 'Phù hợp bài thuyết trình nhóm, báo cáo môn học cần sự gọn gàng, nghiêm túc.',
       features: ['Từ 10 - 15 slides bố cục chuẩn mực', 'Phối màu & font chữ đồng bộ', 'Bàn giao file PowerPoint (.pptx) & PDF'] },
-    { id: 'pro', name: 'Gói Chuyên Nghiệp (Pro)', price: 90000, popular: true, slides: '15 - 22', delivery: '2 - 4 ngày', revisions: '3 lượt',
+    { id: 'pro', name: 'Gói Chuyên Nghiệp (Pro)', price: 90000, popular: true, slides: '15 - 22', delivery: '3 - 4 ngày', revisions: '3 lượt',
       description: 'Đầu tư hình ảnh, hiệu ứng chuyển cảnh mượt mà để ghi điểm tuyệt đối.',
       features: ['Từ 15 - 22 slides thiết kế sáng tạo, độc bản', 'Hiệu ứng Morph & Animation chuyên sâu', 'Tặng kèm bộ icon & hình ảnh minh họa'] }
   ];
